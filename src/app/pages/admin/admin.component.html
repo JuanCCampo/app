@@ -1,0 +1,40 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/news-list"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Panel de Administración</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Agregar Nueva Noticia</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <form (ngSubmit)="saveNews()">
+        <ion-item>
+          <ion-input label="Título de la noticia" type="text" [(ngModel)]="newsTitle" name="newsTitle" required></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-textarea label="Contenido de la noticia" rows="5" [(ngModel)]="newsContent" name="newsContent" required></ion-textarea>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Categoría</ion-label>
+          <ion-select [(ngModel)]="newsCategory" placeholder="Selecciona una categoría" name="newsCategory" required>
+            <ion-select-option value="deportes">Deportes</ion-select-option>
+            <ion-select-option value="farandula">Farandula</ion-select-option>
+            <ion-select-option value="tecnologia">Tecnología</ion-select-option>
+            <ion-select-option value="negocios">Negocios</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item>
+          <ion-label>Seleccionar Foto</ion-label>
+          <input type="file" (change)="onFileSelected($event)" accept="image/*" required>
+        </ion-item>
+        <ion-button expand="block" class="ion-margin-top" type="submit">Publicar Noticia</ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

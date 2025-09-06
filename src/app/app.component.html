@@ -1,0 +1,40 @@
+<ion-app>
+  <ion-menu contentId="main-content" side="end">
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Menú</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <ion-list>
+        <ion-list-header>
+          <ion-label>Categorías</ion-label>
+        </ion-list-header>
+        <ion-item *ngFor="let category of categories$ | async" [routerLink]="['/news-list']" [queryParams]="{ category: category }">
+          <ion-label>{{ category | titlecase }}</ion-label>
+        </ion-item>
+        
+        <ion-item [routerLink]="['/news-list']">
+          <ion-label>Todas las noticias</ion-label>
+        </ion-item>
+        
+      </ion-list>
+      
+      <ion-list>
+        <ion-item (click)="navigateToAdmin()">
+          <ion-icon name="person-circle-outline" slot="start"></ion-icon>
+          <ion-label>Panel de Administrador</ion-label>
+        </ion-item>
+        
+        <ion-item (click)="logout()">
+          <ion-icon name="log-out-outline" slot="start"></ion-icon>
+          <ion-label>Cerrar Sesión</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-content>
+  </ion-menu>
+
+  <div class="ion-page" id="main-content">
+    <ion-router-outlet></ion-router-outlet>
+  </div>
+</ion-app>

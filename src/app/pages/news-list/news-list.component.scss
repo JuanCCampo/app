@@ -1,0 +1,19 @@
+.first-news-image {
+  max-height: 200px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.small-news-image {
+  height: 100px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.small-news-title {
+  font-size: 0.9em;
+}
+
+ion-card-title {
+  font-weight: bold;
+}

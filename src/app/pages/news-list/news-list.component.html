@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-title>Noticias</ion-title>
+    </ion-buttons>
+
+    <ion-buttons slot="end">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row *ngIf="(newsItems$ | async) as news">
+      <ion-col size="12" *ngIf="news.length > 0">
+        <ion-card [routerLink]="['/news-detail', news[0].id]">
+          <img [src]="news[0].imageUrl" class="first-news-image" />
+          <ion-card-header>
+            <ion-card-title class="ion-text-center">{{ news[0].title }}</ion-card-title>
+          </ion-card-header>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="6" *ngFor="let news of (newsItems$ | async)?.slice(1)">
+        <ion-card [routerLink]="['/news-detail', news.id]">
+          <img [src]="news.imageUrl" class="small-news-image" />
+          <ion-card-header>
+            <ion-card-title class="ion-text-center small-news-title">{{ news.title }}</ion-card-title>
+          </ion-card-header>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
